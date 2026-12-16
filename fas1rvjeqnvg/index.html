@@ -72,20 +72,40 @@
     /* ============ static-data mode: index.html?data=<file>.json (same folder, no API) ============
        A bare filename only (^[a-z0-9_-]+\.json$). The file is the decoded payload the app would have
        returned, plus two optional keys the shim reads: "text-patches" (small wording fixes applied to
-       the rendered DOM, never to the bundle) and "extras" (table / dates / questions / sources blocks
-       rendered after the app's own root). The token path below is untouched. */
+       the rendered DOM, never to the bundle) and "extras" (rest-of-list under the Bachelor's tab, a
+       "Dates & To-Do" tab beside Scholarships, and a collapsed Sources block after the app's root).
+       The token path below is untouched. */
     (function(){
       var m=/^[a-z0-9_-]+\.json$/.exec(new URLSearchParams(location.search).get('data')||'');
       if(!m) return;
       window.__BRYC_STATIC__=true;
 
+      function el(tag,cls,text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!==undefined) e.textContent=text; return e; }
+      function link(href,text,cls){ var a=el('a',cls||'text-[#007f81] font-semibold hover:underline underline-offset-2',text); a.href=href; a.target='_blank'; a.rel='noopener noreferrer'; return a; }
+      function withTags(target,text){
+        String(text==null?'':text).split(/(\[S\d+\])/).forEach(function(pt){
+          var mm=/^\[(S\d+)\]$/.exec(pt);
+          if(mm){ var a=el('a','text-[#007f81] font-semibold hover:underline underline-offset-2',pt);
+                  a.href='#src-'+mm[1]; a.style.fontSize='0.72em'; a.style.verticalAlign='super'; a.style.marginLeft='1px';
+                  a.addEventListener('click',function(){ var dd=document.getElementById('sources'); if(dd) dd.open=true; });
+                  target.appendChild(a); }
+          else if(pt) target.appendChild(document.createTextNode(pt));
+        });
+      }
+      function card(title){
+        var c=el('div','bg-white rounded-2xl shadow-sm ring-1 ring-[#d0ecef] p-5');
+        var row=el('div','flex items-center mb-4'); row.appendChild(el('div','w-2 h-2 bg-[#05a09c] rounded-full mr-3'));
+        row.appendChild(el('h3','text-sm font-semibold uppercase tracking-wide text-[#2a6465] font-head',title));
+        c.appendChild(row); return c;
+      }
+
       function installTextPatches(patches){
         if(!patches||!patches.length) return;
         var root=document.getElementById('root'), busy=false;
         function schoolOf(node){
-          var el=node.parentElement&&node.parentElement.closest('[data-slot="card"]');
-          if(!el) return null;
-          var h=el.querySelector('h3'); return h?h.textContent.trim():null;
+          var e=node.parentElement&&node.parentElement.closest('[data-slot="card"]');
+          if(!e) return null;
+          var h=e.querySelector('h3'); return h?h.textContent.trim():null;
         }
         function apply(){
           if(busy) return; busy=true;
@@ -99,7 +119,7 @@
                 else if(p.matchPrefix!==undefined) hit=(t.indexOf(p.matchPrefix)===0);
                 if(!hit) continue;
                 if(p.school&&schoolOf(n)!==p.school) continue;
-                if(p.hide){ var el=n.parentElement&&n.parentElement.closest(p.hide); if(el) el.style.display='none'; }
+                if(p.hide){ var h=n.parentElement&&n.parentElement.closest(p.hide); if(h) h.style.display='none'; }
                 else if(typeof p.replace==='string'){
                   var lead=v.match(/^\s*/)[0], tail=v.match(/\s*$/)[0], nv=lead+p.replace+tail;
                   if(nv!==v) n.nodeValue=nv;
@@ -113,30 +133,20 @@
         apply();
       }
 
-      function renderExtras(ex){
-        ex=ex||{};
-        if(!(ex['rest-of-list']||ex.dates||ex.questions||ex.sources)) return;
-        var wrap=document.createElement('div'); wrap.id='extras'; wrap.className='bg-[#f2f3f4]';
-        var inner=document.createElement('div'); inner.className='max-w-6xl mx-auto px-4 md:px-8 py-8 space-y-4'; wrap.appendChild(inner);
-        function el(tag,cls,text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!==undefined) e.textContent=text; return e; }
-        function card(title){
-          var c=el('div','bg-white rounded-2xl shadow-sm ring-1 ring-[#d0ecef] p-5');
-          var row=el('div','flex items-center mb-4'); row.appendChild(el('div','w-2 h-2 bg-[#05a09c] rounded-full mr-3'));
-          row.appendChild(el('h3','text-sm font-semibold uppercase tracking-wide text-[#2a6465] font-head',title));
-          c.appendChild(row); inner.appendChild(c); return c;
-        }
-        function withTags(target,text){
-          String(text==null?'':text).split(/(\[S\d+\])/).forEach(function(pt){
-            var mm=/^\[(S\d+)\]$/.exec(pt);
-            if(mm){ var a=el('a','text-[#007f81] font-semibold hover:underline underline-offset-2',pt);
-                    a.href='#src-'+mm[1]; a.style.fontSize='0.72em'; a.style.verticalAlign='super'; a.style.marginLeft='1px'; target.appendChild(a); }
-            else if(pt) target.appendChild(document.createTextNode(pt));
-          });
-        }
-        function link(href,text,cls){ var a=el('a',cls||'text-[#007f81] font-semibold hover:underline underline-offset-2',text); a.href=href; a.target='_blank'; a.rel='noopener noreferrer'; return a; }
+      /* Blocks that live INSIDE the app's right-hand column: the rest-of-list card under the Bachelor's
+         tab, and a "Dates & To-Do" tab beside Scholarships. The column is React's, so the shim only
+         appends its own container at the end of it, toggles display on React's content node, and
+         adds one button to the tab bar; it never removes or reorders React's nodes. */
+      function mountInline(ex){
+        if(!(ex['rest-of-list']||ex.dates||ex.questions)) return;
+        var root=document.getElementById('root'), TAB=ex['tab-label']||'Dates & To-Do';
+        var ACTIVE='bg-[#05a09c] text-white', IDLE='text-[#2a6465] hover:bg-[#d0ecef]/60', BASE='flex-1 px-3 py-2 text-sm font-semibold rounded-lg transition-colors ';
+        var state={ours:false, reactTab:null};
+        var panel=el('div','space-y-4'); panel.id='extras-inline';
+        var restCard=null, nextPanel=null;
         if(ex['rest-of-list']){
-          var c=card(ex['rest-of-list'].title||'The rest of your list');
-          if(ex['rest-of-list'].intro){ var ip=el('p','text-sm text-[#313335] leading-relaxed mb-4'); withTags(ip,ex['rest-of-list'].intro); c.appendChild(ip); }
+          restCard=card(ex['rest-of-list'].title||'The rest of your list');
+          if(ex['rest-of-list'].intro){ var ip=el('p','text-sm text-[#313335] leading-relaxed mb-4'); withTags(ip,ex['rest-of-list'].intro); restCard.appendChild(ip); }
           var list=el('div','divide-y');
           (ex['rest-of-list'].rows||[]).forEach(function(r){
             var row=el('div'); row.style.padding='10px 0';
@@ -145,41 +155,97 @@
             var pline=el('p','text-sm text-[#313335] leading-relaxed'); withTags(pline,r.line);
             row.appendChild(h); row.appendChild(pline); list.appendChild(row);
           });
-          c.appendChild(list);
+          restCard.appendChild(list); panel.appendChild(restCard);
         }
-        if(ex.dates){
-          var c2=card(ex.dates.title||'Dates'), ul=el('ul','space-y-2');
-          (ex.dates.items||[]).forEach(function(it){
-            var li=el('li','flex text-sm text-[#313335] leading-relaxed'), d=el('span','mr-3 shrink-0 font-semibold text-[#2a6465] font-head',it.date);
-            d.style.minWidth='5.5rem'; var w=el('span'); withTags(w,it.what); li.appendChild(d); li.appendChild(w); ul.appendChild(li);
+        if(ex.dates||ex.questions){
+          nextPanel=el('div','space-y-4'); nextPanel.id='extras-next';
+          if(ex.dates){
+            var c2=card(ex.dates.title||'Dates'), ul=el('ul','space-y-2');
+            (ex.dates.items||[]).forEach(function(it){
+              var li=el('li','flex text-sm text-[#313335] leading-relaxed'), dd=el('span','mr-3 shrink-0 font-semibold text-[#2a6465] font-head',it.date);
+              dd.style.minWidth='5.5rem'; var w=el('span'); withTags(w,it.what); li.appendChild(dd); li.appendChild(w); ul.appendChild(li);
+            });
+            c2.appendChild(ul); nextPanel.appendChild(c2);
+          }
+          if(ex.questions){
+            var c3=card(ex.questions.title||'What I need from you'), ol=el('ul','space-y-2');
+            (ex.questions.items||[]).forEach(function(q,i){
+              var li=el('li','flex text-sm md:text-base text-[#313335] leading-relaxed'), num=el('span','mr-3 shrink-0 text-[#05a09c] font-semibold',(i+1)+'.');
+              var w=el('span'); withTags(w,q); li.appendChild(num); li.appendChild(w); ol.appendChild(li);
+            });
+            c3.appendChild(ol); nextPanel.appendChild(c3);
+          }
+          panel.appendChild(nextPanel);
+        }
+        function findBar(){
+          var btns=root.querySelectorAll('button');
+          for(var i=0;i<btns.length;i++){ if(btns[i].textContent.trim()==='Scholarships') return btns[i].parentElement; }
+          return null;
+        }
+        function sync(){
+          var bar=findBar(); if(!bar) return;
+          var col=bar.parentElement;
+          if(col.lastElementChild!==panel) col.appendChild(panel);
+          var mine=bar.querySelector('[data-extras-tab]');
+          if(!mine&&nextPanel){
+            mine=el('button',BASE+IDLE,TAB); mine.type='button'; mine.setAttribute('data-extras-tab','1');
+            mine.addEventListener('click',function(){ state.ours=true; sync(); });
+            bar.appendChild(mine);
+          }
+          var reactBtns=Array.prototype.filter.call(bar.querySelectorAll('button'),function(b){ return b!==mine; });
+          var reactActive=null;
+          reactBtns.forEach(function(b){ if(b.classList.contains('text-white')) reactActive=b.textContent.trim(); });
+          if(!state.ours){
+            if(!reactActive&&state.reactTab){
+              reactBtns.forEach(function(b){ if(b.textContent.trim()===state.reactTab){ b.classList.add('bg-[#05a09c]','text-white'); b.classList.remove('text-[#2a6465]'); } });
+              reactActive=state.reactTab;
+            }
+            if(reactActive) state.reactTab=reactActive;
+          } else {
+            if(reactActive) state.reactTab=reactActive;
+            reactBtns.forEach(function(b){ b.classList.remove('bg-[#05a09c]','text-white'); b.classList.add('text-[#2a6465]'); });
+          }
+          Array.prototype.forEach.call(col.children,function(ch){
+            if(ch===bar||ch===panel||ch.tagName==='H2') return;
+            ch.style.display=state.ours?'none':'';
           });
-          c2.appendChild(ul);
+          if(mine) mine.className=BASE+(state.ours?ACTIVE:IDLE);
+          if(restCard) restCard.style.display=(!state.ours&&state.reactTab==="Bachelor's")?'':'none';
+          if(nextPanel) nextPanel.style.display=state.ours?'':'none';
+          panel.style.display=((restCard&&restCard.style.display!=='none')||(nextPanel&&nextPanel.style.display!=='none'))?'':'none';
         }
-        if(ex.questions){
-          var c3=card(ex.questions.title||'What I need from you'), ol=el('ul','space-y-2');
-          (ex.questions.items||[]).forEach(function(q,i){
-            var li=el('li','flex text-sm md:text-base text-[#313335] leading-relaxed'), num=el('span','mr-3 shrink-0 text-[#05a09c] font-semibold',(i+1)+'.');
-            var w=el('span'); withTags(w,q); li.appendChild(num); li.appendChild(w); ol.appendChild(li);
-          });
-          c3.appendChild(ol);
-        }
-        if(ex.sources){
-          var c4=card(ex.sources.title||'Sources');
-          if(ex.sources.intro){ c4.appendChild(el('p','text-xs text-[#676868] leading-relaxed mb-4',ex.sources.intro)); }
-          var ul2=el('ul','space-y-2');
-          (ex.sources.items||[]).forEach(function(s){
-            var li=el('li','flex text-xs text-[#676868] leading-relaxed'); li.id='src-'+s.tag;
-            var tg=el('span','mr-3 shrink-0 font-semibold text-[#2a6465]',s.tag); tg.style.minWidth='2.6rem';
-            var body=el('span'); body.style.minWidth='0'; body.style.overflowWrap='anywhere';
-            body.appendChild(link(s.url,s.label||s.url,'text-[#007f81] hover:underline underline-offset-2'));
-            if(s.note) body.appendChild(document.createTextNode(' · '+s.note));
-            if(s.opened) body.appendChild(document.createTextNode(' · opened '+s.opened));
-            li.appendChild(tg); li.appendChild(body); ul2.appendChild(li);
-          });
-          c4.appendChild(ul2);
-        }
+        root.addEventListener('click',function(e){
+          var b=e.target.closest&&e.target.closest('button'); if(!b||b.hasAttribute('data-extras-tab')) return;
+          var bar=findBar(); if(bar&&b.parentElement===bar){ state.ours=false; setTimeout(sync,0); }
+        },true);
+        new MutationObserver(function(){ sync(); }).observe(root,{childList:true,subtree:true});
+        sync();
+      }
+
+      /* Sources: a collapsed block after the app's root. [Sn] links open it before they scroll. */
+      function renderSources(ex){
+        if(!ex.sources) return;
+        var wrap=el('div','bg-[#f2f3f4]'); wrap.id='extras';
+        var inner=el('div','max-w-6xl mx-auto px-4 md:px-8 py-8 space-y-4'); wrap.appendChild(inner);
+        var det=el('details','bg-white rounded-2xl shadow-sm ring-1 ring-[#d0ecef] p-5'); det.id='sources';
+        var items=ex.sources.items||[];
+        var sm=el('summary','text-sm font-semibold uppercase tracking-wide text-[#2a6465] font-head',(ex.sources.title||'Sources')+' ('+items.length+')'); sm.style.cursor='pointer';
+        det.appendChild(sm);
+        if(ex.sources.intro){ var ip=el('p','text-xs text-[#676868] leading-relaxed mb-4'); ip.style.marginTop='12px'; ip.textContent=ex.sources.intro; det.appendChild(ip); }
+        var ul=el('ul','space-y-2');
+        items.forEach(function(s){
+          var li=el('li','flex text-xs text-[#676868] leading-relaxed'); li.id='src-'+s.tag;
+          var tg=el('span','mr-3 shrink-0 font-semibold text-[#2a6465]',s.tag); tg.style.minWidth='2.6rem';
+          var body=el('span'); body.style.minWidth='0'; body.style.overflowWrap='anywhere';
+          body.appendChild(link(s.url,s.label||s.url,'text-[#007f81] hover:underline underline-offset-2'));
+          if(s.note) body.appendChild(document.createTextNode(' · '+s.note));
+          if(s.opened) body.appendChild(document.createTextNode(' · opened '+s.opened));
+          li.appendChild(tg); li.appendChild(body); ul.appendChild(li);
+        });
+        det.appendChild(ul); inner.appendChild(det);
         var root=document.getElementById('root'); root.parentNode.insertBefore(wrap,root.nextSibling);
         document.body.style.background='#f2f3f4';
+        if(/^#src-S\d+$/.test(location.hash)){ det.open=true; }
       }
 
       (async function(){
@@ -191,7 +257,8 @@
           if(data['page-title']) document.title=data['page-title'];
           window.__BRYC_REC_DATA__=data;          /* __BRYC_REC_TOKEN__ stays unset: no roadmap card */
           installTextPatches(data['text-patches']);
-          renderExtras(data.extras);
+          mountInline(data.extras||{});
+          renderSources(data.extras||{});
         }catch(e){ window.__BRYC_REC_ERROR__=String(e.message||e); }
         var s=document.createElement('script'); s.src='js/main.js'; document.body.appendChild(s);
       })();

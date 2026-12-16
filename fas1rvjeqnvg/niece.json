@@ -5,324 +5,7 @@
    "name": "Zada Morris"
   },
   "institutions": {
-   "safety": [],
-   "reach": [],
-   "target": [
-    {
-     "institution-name": "Georgia State University",
-     "id": "139940",
-     "unitid": "139940",
-     "location": {
-      "city": "Atlanta",
-      "state": "GA"
-     },
-     "sectors": [
-      "Public, 4-year or above"
-     ],
-     "website": "https://www.gsu.edu/",
-     "logo-url": "assets/logos/139940.svg",
-     "str-badge": {
-      "key": "target",
-      "label": "Target · Top pick"
-     },
-     "admissions-data": {
-      "act-25th": 19,
-      "act-75th": 26,
-      "acceptance-rate": 0.5544
-     },
-     "grad-rate": {
-      "rate": "53%",
-      "label": "6-Year Graduation Rate"
-     },
-     "enrollment-total": 26623,
-     "enrollment-group-pct": "43%",
-     "enrollment-group-count": 11549,
-     "retention": "80%",
-     "residential": {
-      "type": "On campus"
-     },
-     "distance": "about 92 miles from Columbus, straight line [S51]",
-     "avg-debt": {
-      "amount": 20903
-     },
-     "costs": {
-      "tuition-fees": 10590,
-      "living": 11641,
-      "living-label": "Housing and food",
-      "books": 2066,
-      "coa": 24297,
-      "tops": 0,
-      "tops-name": "HOPE",
-      "pell": 0,
-      "net": 15117,
-      "npc-url": "https://admissions.gsu.edu/cost-calculator/",
-      "faid-url": "https://sfs.gsu.edu/"
-     },
-     "programs": [
-      {
-       "id": "gsu-psyc",
-       "program-title": "Psychology, BA or BS",
-       "cip-code": "42.0101",
-       "award-level-name": "Bachelor's degree",
-       "program-url": "https://psychology.gsu.edu/",
-       "overview": {
-        "credential-line": "This is my first pick for you. Georgia State is an R1 research university in downtown Atlanta [S52], and its psychology department has more than 40 core faculty, 30 research labs and 120 or more doctoral students, with PhD tracks in clinical, clinical-community, cognitive sciences, community and developmental psychology [S9]. You can earn the BA or the BS [S9].",
-        "student-connection": "Your application is already in through early action. HOPE pays $4,590 of the $4,635 tuition each semester at 15 hours, which is $9,180 a year [S1]. With that, the sticker cost drops to about $15,117 a year before any need-based aid.",
-        "caveat": "Money check: Nov 15 was Georgia State's early action, Honors and scholarship priority date [S7]. Common App showed your plan date as Nov 19, so call admissions at 404-413-2500 and ask whether you are in the scholarship pool.",
-        "day-to-day": [
-         "2026-27 cost: tuition and fees $5,295 a semester at 15 hours [S10], Piedmont North shared room plus the required meal plan $11,641 for fall and spring [S11], books $2,066 [S12]. That totals $24,297 a year.",
-         "If your single-sitting SAT is 1200 or above and your HOPE GPA is 3.70, Zell Miller pays the full standard tuition instead [S4] [S2].",
-         "Graduates of this psychology program earned a median of $33,247 one year out, $49,054 five years out and $62,500 ten years out [S48].",
-         "FAFSA priority date is April 1 [S7]. Georgia State requires SAT or ACT scores for the Atlanta campus [S7]."
-        ]
-       },
-       "whats-cool": [
-        {
-         "tag": "Research",
-         "title": "Undergraduate research conference",
-         "body": "The department runs its own Psychology Undergraduate Research Conference, with proposal and poster guidance for students who present [S9]."
-        },
-        {
-         "tag": "Money",
-         "title": "Coca-Cola First Generation Scholarship",
-         "body": "Up to $5,000 a year for four years, application due Feb 15, if neither parent finished a four-year degree [S8]."
-        },
-        {
-         "tag": "Money",
-         "title": "Admission-based awards",
-         "body": "Georgia State lists merit awards of up to $3,000 and a Presidential Scholarship of up to $28,000 a year, with the Presidential application due Dec 8 [S8]. The Presidential date has passed, so the live question is the merit pool."
-        },
-        {
-         "tag": "Next step",
-         "title": "Call about the scholarship pool",
-         "body": "Ask admissions whether a Nov 19 submission still counts for the Nov 15 scholarship priority round [S7]. Phone 404-413-2500."
-        }
-       ],
-       "careers": {
-        "roles": [
-         {
-          "title": "Human Resources Specialists",
-          "soc": "13-1071",
-          "advanced-credential?": false,
-          "median": 70570,
-          "education": "Bachelor's degree",
-          "desc": "Recruit, screen and support employees. Georgia median pay $70,570 a year, May 2025 [S49]. A bachelor's degree is the typical entry point."
-         },
-         {
-          "title": "Social and Community Service Managers",
-          "soc": "11-9151",
-          "advanced-credential?": false,
-          "median": 73290,
-          "education": "Bachelor's degree",
-          "desc": "Run programs at nonprofits and public agencies. Georgia median pay $73,290 a year, May 2025 [S49]. Bachelor's degree plus experience."
-         },
-         {
-          "title": "Child, Family, and School Social Workers",
-          "soc": "21-1021",
-          "advanced-credential?": false,
-          "median": 47510,
-          "education": "Bachelor's degree",
-          "desc": "Protect children and support families, often through schools and state agencies. Georgia median pay $47,510 a year, May 2025 [S49]. Bachelor's-level entry, with licensure for some roles."
-         },
-         {
-          "title": "Social and Human Service Assistants",
-          "soc": "21-1093",
-          "advanced-credential?": false,
-          "median": 39480,
-          "education": "Some college or a bachelor's degree",
-          "desc": "Case support and client services in community agencies. Georgia median pay $39,480 a year, May 2025 [S49]. Often the first job out of a psychology bachelor's."
-         },
-         {
-          "title": "Substance Abuse, Behavioral Disorder, and Mental Health Counselors",
-          "soc": "21-1018",
-          "advanced-credential?": true,
-          "median": 58960,
-          "education": "Master's degree",
-          "desc": "Counsel clients on mental health and addiction. Georgia median pay $58,960 a year, May 2025 [S49]. Requires a master's degree and state licensure."
-         },
-         {
-          "title": "Clinical and Counseling Psychologists",
-          "soc": "19-3033",
-          "advanced-credential?": true,
-          "median": 96060,
-          "education": "Doctoral degree",
-          "desc": "Assess and treat mental and emotional disorders. Georgia median pay $96,060 a year, May 2025 [S49]. Requires a doctorate, PhD or PsyD, and a license."
-         },
-         {
-          "title": "School Psychologists",
-          "soc": "19-3034",
-          "advanced-credential?": true,
-          "median": 99110,
-          "education": "Specialist or doctoral degree",
-          "desc": "Work in schools on learning, behavior and testing. Georgia median pay $99,110 a year, May 2025 [S49]. Requires a specialist or doctoral degree and certification."
-         }
-        ]
-       },
-       "time-to-credential": {
-        "designed": {
-         "length": "4 years"
-        }
-       }
-      }
-     ]
-    },
-    {
-     "institution-name": "University of Georgia",
-     "id": "139959",
-     "unitid": "139959",
-     "location": {
-      "city": "Athens",
-      "state": "GA"
-     },
-     "sectors": [
-      "Public, 4-year or above"
-     ],
-     "website": "https://www.uga.edu/",
-     "str-badge": {
-      "key": "reach",
-      "label": "Reach"
-     },
-     "admissions-data": {
-      "act-25th": 29,
-      "act-75th": 34,
-      "acceptance-rate": 0.377
-     },
-     "grad-rate": {
-      "rate": "90%",
-      "label": "6-Year Graduation Rate"
-     },
-     "enrollment-total": 32137,
-     "enrollment-group-pct": "6%",
-     "enrollment-group-count": 1912,
-     "retention": "94%",
-     "residential": {
-      "type": "On campus"
-     },
-     "distance": "about 135 miles from Columbus, straight line [S51]",
-     "avg-debt": {
-      "amount": 18500
-     },
-     "costs": {
-      "tuition-fees": 11628,
-      "living": 12440,
-      "living-label": "Housing and food",
-      "books": 978,
-      "coa": 25046,
-      "tops": 0,
-      "tops-name": "HOPE",
-      "pell": 0,
-      "net": 15012,
-      "npc-url": "https://osfa.uga.edu/sites/default/files/npcalc.htm",
-      "faid-url": "https://osfa.uga.edu/"
-     },
-     "programs": [
-      {
-       "id": "uga-psyc",
-       "program-title": "Psychology, BS",
-       "cip-code": "42.0101",
-       "award-level-name": "Bachelor's degree",
-       "program-url": "https://psychology.uga.edu/undergraduate",
-       "overview": {
-        "credential-line": "UGA is an R1 research university [S52] with more than 2,100 psychology majors and more than 30 undergraduate faculty [S17]. PhD areas are clinical, cognitive neuroscience, social, developmental and health psychology, and industrial-organizational psychology [S18].",
-        "student-connection": "Double Dawgs lets you pair the Psychology BS with a master's in five years, including the MPH, MS in Statistics, MPA and MEd in Educational Psychology [S19]. HOPE pays $5,017 of the $5,067 tuition each semester at 15 hours [S1].",
-        "caveat": "Honest framing: UGA's Fast Facts say 93 percent of admitted students scored 1400 on the SAT or 31 on the ACT or higher, and 85 percent took eight or more AP, IB or dual enrollment courses [S15]. UGA requires official SAT or ACT scores and has no test-optional path [S14]. Your SAT total decides whether this one is worth the Jan 1 push.",
-        "day-to-day": [
-         "2026-27 cost for a Georgia resident on campus: tuition and fees $11,628, housing $7,722, food $4,718, books $978 [S20]. That totals $25,046 a year before aid. HOPE takes $10,034 off [S1].",
-         "Deadlines: Regular Decision application Jan 1, supporting materials Jan 15, Morehead Honors College application Jan 15 [S13]. Official scores go from your College Board account to UGA [S14].",
-         "In-state admits are automatically reviewed for awards of $2,000 to $5,000 a year, such as the Charter, One UGA and Woodruff scholarships [S16].",
-         "Graduates of this psychology program earned a median of $32,363 one year out, $57,627 five years out and $72,329 ten years out [S48]."
-        ]
-       },
-       "whats-cool": [
-        {
-         "tag": "Program",
-         "title": "Bachelor's plus master's in five years",
-         "body": "Double Dawgs pathways for psychology majors include Public Health MPH, Statistics MS, Public Administration MPA and Educational Psychology MEd [S19]."
-        },
-        {
-         "tag": "Research",
-         "title": "Four PhD areas on one campus",
-         "body": "Clinical, cognitive neuroscience, social and developmental and health, and industrial-organizational psychology [S18]. Labs post undergraduate research assistant openings [S17]."
-        },
-        {
-         "tag": "Money",
-         "title": "Automatic in-state awards",
-         "body": "Charter $2,000, One UGA $3,000, Woodruff $5,000 with Honors admission. No separate application. Awards are finalized by early April [S16]."
-        },
-        {
-         "tag": "Next step",
-         "title": "Decide by your SAT score",
-         "body": "If your score is near 1400, submit by Jan 1 and send official scores [S13] [S14]. If it is well below, put the time into Georgia State and Kennesaw instead."
-        }
-       ],
-       "careers": {
-        "roles": [
-         {
-          "title": "Human Resources Specialists",
-          "soc": "13-1071",
-          "advanced-credential?": false,
-          "median": 70570,
-          "education": "Bachelor's degree",
-          "desc": "Recruit, screen and support employees. Georgia median pay $70,570 a year, May 2025 [S49]. A bachelor's degree is the typical entry point."
-         },
-         {
-          "title": "Social and Community Service Managers",
-          "soc": "11-9151",
-          "advanced-credential?": false,
-          "median": 73290,
-          "education": "Bachelor's degree",
-          "desc": "Run programs at nonprofits and public agencies. Georgia median pay $73,290 a year, May 2025 [S49]. Bachelor's degree plus experience."
-         },
-         {
-          "title": "Child, Family, and School Social Workers",
-          "soc": "21-1021",
-          "advanced-credential?": false,
-          "median": 47510,
-          "education": "Bachelor's degree",
-          "desc": "Protect children and support families, often through schools and state agencies. Georgia median pay $47,510 a year, May 2025 [S49]. Bachelor's-level entry, with licensure for some roles."
-         },
-         {
-          "title": "Social and Human Service Assistants",
-          "soc": "21-1093",
-          "advanced-credential?": false,
-          "median": 39480,
-          "education": "Some college or a bachelor's degree",
-          "desc": "Case support and client services in community agencies. Georgia median pay $39,480 a year, May 2025 [S49]. Often the first job out of a psychology bachelor's."
-         },
-         {
-          "title": "Substance Abuse, Behavioral Disorder, and Mental Health Counselors",
-          "soc": "21-1018",
-          "advanced-credential?": true,
-          "median": 58960,
-          "education": "Master's degree",
-          "desc": "Counsel clients on mental health and addiction. Georgia median pay $58,960 a year, May 2025 [S49]. Requires a master's degree and state licensure."
-         },
-         {
-          "title": "Clinical and Counseling Psychologists",
-          "soc": "19-3033",
-          "advanced-credential?": true,
-          "median": 96060,
-          "education": "Doctoral degree",
-          "desc": "Assess and treat mental and emotional disorders. Georgia median pay $96,060 a year, May 2025 [S49]. Requires a doctorate, PhD or PsyD, and a license."
-         },
-         {
-          "title": "School Psychologists",
-          "soc": "19-3034",
-          "advanced-credential?": true,
-          "median": 99110,
-          "education": "Specialist or doctoral degree",
-          "desc": "Work in schools on learning, behavior and testing. Georgia median pay $99,110 a year, May 2025 [S49]. Requires a specialist or doctoral degree and certification."
-         }
-        ]
-       },
-       "time-to-credential": {
-        "designed": {
-         "length": "4 years"
-        }
-       }
-      }
-     ]
-    },
+   "safety": [
     {
      "institution-name": "Kennesaw State University",
      "id": "486840",
@@ -942,6 +625,325 @@
        }
       }
      ]
+    }
+   ],
+   "target": [
+    {
+     "institution-name": "Georgia State University",
+     "id": "139940",
+     "unitid": "139940",
+     "location": {
+      "city": "Atlanta",
+      "state": "GA"
+     },
+     "sectors": [
+      "Public, 4-year or above"
+     ],
+     "website": "https://www.gsu.edu/",
+     "logo-url": "assets/logos/139940.svg",
+     "str-badge": {
+      "key": "target",
+      "label": "Target · Top pick"
+     },
+     "admissions-data": {
+      "act-25th": 19,
+      "act-75th": 26,
+      "acceptance-rate": 0.5544
+     },
+     "grad-rate": {
+      "rate": "53%",
+      "label": "6-Year Graduation Rate"
+     },
+     "enrollment-total": 26623,
+     "enrollment-group-pct": "43%",
+     "enrollment-group-count": 11549,
+     "retention": "80%",
+     "residential": {
+      "type": "On campus"
+     },
+     "distance": "about 92 miles from Columbus, straight line [S51]",
+     "avg-debt": {
+      "amount": 20903
+     },
+     "costs": {
+      "tuition-fees": 10590,
+      "living": 11641,
+      "living-label": "Housing and food",
+      "books": 2066,
+      "coa": 24297,
+      "tops": 0,
+      "tops-name": "HOPE",
+      "pell": 0,
+      "net": 15117,
+      "npc-url": "https://admissions.gsu.edu/cost-calculator/",
+      "faid-url": "https://sfs.gsu.edu/"
+     },
+     "programs": [
+      {
+       "id": "gsu-psyc",
+       "program-title": "Psychology, BA or BS",
+       "cip-code": "42.0101",
+       "award-level-name": "Bachelor's degree",
+       "program-url": "https://psychology.gsu.edu/",
+       "overview": {
+        "credential-line": "This is my first pick for you. Georgia State is an R1 research university in downtown Atlanta [S52], and its psychology department has more than 40 core faculty, 30 research labs and 120 or more doctoral students, with PhD tracks in clinical, clinical-community, cognitive sciences, community and developmental psychology [S9]. You can earn the BA or the BS [S9].",
+        "student-connection": "Your application is already in through early action. HOPE pays $4,590 of the $4,635 tuition each semester at 15 hours, which is $9,180 a year [S1]. With that, the sticker cost drops to about $15,117 a year before any need-based aid.",
+        "caveat": "Money check: Nov 15 was Georgia State's early action, Honors and scholarship priority date [S7]. Common App showed your plan date as Nov 19, so call admissions at 404-413-2500 and ask whether you are in the scholarship pool.",
+        "day-to-day": [
+         "2026-27 cost: tuition and fees $5,295 a semester at 15 hours [S10], Piedmont North shared room plus the required meal plan $11,641 for fall and spring [S11], books $2,066 [S12]. That totals $24,297 a year.",
+         "If your single-sitting SAT is 1200 or above and your HOPE GPA is 3.70, Zell Miller pays the full standard tuition instead [S4] [S2].",
+         "Graduates of this psychology program earned a median of $33,247 one year out, $49,054 five years out and $62,500 ten years out [S48].",
+         "FAFSA priority date is April 1 [S7]. Georgia State requires SAT or ACT scores for the Atlanta campus [S7]."
+        ]
+       },
+       "whats-cool": [
+        {
+         "tag": "Research",
+         "title": "Undergraduate research conference",
+         "body": "The department runs its own Psychology Undergraduate Research Conference, with proposal and poster guidance for students who present [S9]."
+        },
+        {
+         "tag": "Money",
+         "title": "Coca-Cola First Generation Scholarship",
+         "body": "Up to $5,000 a year for four years, application due Feb 15, if neither parent finished a four-year degree [S8]."
+        },
+        {
+         "tag": "Money",
+         "title": "Admission-based awards",
+         "body": "Georgia State lists merit awards of up to $3,000 and a Presidential Scholarship of up to $28,000 a year, with the Presidential application due Dec 8 [S8]. The Presidential date has passed, so the live question is the merit pool."
+        },
+        {
+         "tag": "Next step",
+         "title": "Call about the scholarship pool",
+         "body": "Ask admissions whether a Nov 19 submission still counts for the Nov 15 scholarship priority round [S7]. Phone 404-413-2500."
+        }
+       ],
+       "careers": {
+        "roles": [
+         {
+          "title": "Human Resources Specialists",
+          "soc": "13-1071",
+          "advanced-credential?": false,
+          "median": 70570,
+          "education": "Bachelor's degree",
+          "desc": "Recruit, screen and support employees. Georgia median pay $70,570 a year, May 2025 [S49]. A bachelor's degree is the typical entry point."
+         },
+         {
+          "title": "Social and Community Service Managers",
+          "soc": "11-9151",
+          "advanced-credential?": false,
+          "median": 73290,
+          "education": "Bachelor's degree",
+          "desc": "Run programs at nonprofits and public agencies. Georgia median pay $73,290 a year, May 2025 [S49]. Bachelor's degree plus experience."
+         },
+         {
+          "title": "Child, Family, and School Social Workers",
+          "soc": "21-1021",
+          "advanced-credential?": false,
+          "median": 47510,
+          "education": "Bachelor's degree",
+          "desc": "Protect children and support families, often through schools and state agencies. Georgia median pay $47,510 a year, May 2025 [S49]. Bachelor's-level entry, with licensure for some roles."
+         },
+         {
+          "title": "Social and Human Service Assistants",
+          "soc": "21-1093",
+          "advanced-credential?": false,
+          "median": 39480,
+          "education": "Some college or a bachelor's degree",
+          "desc": "Case support and client services in community agencies. Georgia median pay $39,480 a year, May 2025 [S49]. Often the first job out of a psychology bachelor's."
+         },
+         {
+          "title": "Substance Abuse, Behavioral Disorder, and Mental Health Counselors",
+          "soc": "21-1018",
+          "advanced-credential?": true,
+          "median": 58960,
+          "education": "Master's degree",
+          "desc": "Counsel clients on mental health and addiction. Georgia median pay $58,960 a year, May 2025 [S49]. Requires a master's degree and state licensure."
+         },
+         {
+          "title": "Clinical and Counseling Psychologists",
+          "soc": "19-3033",
+          "advanced-credential?": true,
+          "median": 96060,
+          "education": "Doctoral degree",
+          "desc": "Assess and treat mental and emotional disorders. Georgia median pay $96,060 a year, May 2025 [S49]. Requires a doctorate, PhD or PsyD, and a license."
+         },
+         {
+          "title": "School Psychologists",
+          "soc": "19-3034",
+          "advanced-credential?": true,
+          "median": 99110,
+          "education": "Specialist or doctoral degree",
+          "desc": "Work in schools on learning, behavior and testing. Georgia median pay $99,110 a year, May 2025 [S49]. Requires a specialist or doctoral degree and certification."
+         }
+        ]
+       },
+       "time-to-credential": {
+        "designed": {
+         "length": "4 years"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "reach": [
+    {
+     "institution-name": "University of Georgia",
+     "id": "139959",
+     "unitid": "139959",
+     "location": {
+      "city": "Athens",
+      "state": "GA"
+     },
+     "sectors": [
+      "Public, 4-year or above"
+     ],
+     "website": "https://www.uga.edu/",
+     "str-badge": {
+      "key": "reach",
+      "label": "Reach"
+     },
+     "admissions-data": {
+      "act-25th": 29,
+      "act-75th": 34,
+      "acceptance-rate": 0.377
+     },
+     "grad-rate": {
+      "rate": "90%",
+      "label": "6-Year Graduation Rate"
+     },
+     "enrollment-total": 32137,
+     "enrollment-group-pct": "6%",
+     "enrollment-group-count": 1912,
+     "retention": "94%",
+     "residential": {
+      "type": "On campus"
+     },
+     "distance": "about 135 miles from Columbus, straight line [S51]",
+     "avg-debt": {
+      "amount": 18500
+     },
+     "costs": {
+      "tuition-fees": 11628,
+      "living": 12440,
+      "living-label": "Housing and food",
+      "books": 978,
+      "coa": 25046,
+      "tops": 0,
+      "tops-name": "HOPE",
+      "pell": 0,
+      "net": 15012,
+      "npc-url": "https://osfa.uga.edu/sites/default/files/npcalc.htm",
+      "faid-url": "https://osfa.uga.edu/"
+     },
+     "programs": [
+      {
+       "id": "uga-psyc",
+       "program-title": "Psychology, BS",
+       "cip-code": "42.0101",
+       "award-level-name": "Bachelor's degree",
+       "program-url": "https://psychology.uga.edu/undergraduate",
+       "overview": {
+        "credential-line": "UGA is an R1 research university [S52] with more than 2,100 psychology majors and more than 30 undergraduate faculty [S17]. PhD areas are clinical, cognitive neuroscience, social, developmental and health psychology, and industrial-organizational psychology [S18].",
+        "student-connection": "Double Dawgs lets you pair the Psychology BS with a master's in five years, including the MPH, MS in Statistics, MPA and MEd in Educational Psychology [S19]. HOPE pays $5,017 of the $5,067 tuition each semester at 15 hours [S1].",
+        "caveat": "Honest framing: UGA's Fast Facts say 93 percent of admitted students scored 1400 on the SAT or 31 on the ACT or higher, and 85 percent took eight or more AP, IB or dual enrollment courses [S15]. UGA requires official SAT or ACT scores and has no test-optional path [S14]. Your SAT total decides whether this one is worth the Jan 1 push.",
+        "day-to-day": [
+         "2026-27 cost for a Georgia resident on campus: tuition and fees $11,628, housing $7,722, food $4,718, books $978 [S20]. That totals $25,046 a year before aid. HOPE takes $10,034 off [S1].",
+         "Deadlines: Regular Decision application Jan 1, supporting materials Jan 15, Morehead Honors College application Jan 15 [S13]. Official scores go from your College Board account to UGA [S14].",
+         "In-state admits are automatically reviewed for awards of $2,000 to $5,000 a year, such as the Charter, One UGA and Woodruff scholarships [S16].",
+         "Graduates of this psychology program earned a median of $32,363 one year out, $57,627 five years out and $72,329 ten years out [S48]."
+        ]
+       },
+       "whats-cool": [
+        {
+         "tag": "Program",
+         "title": "Bachelor's plus master's in five years",
+         "body": "Double Dawgs pathways for psychology majors include Public Health MPH, Statistics MS, Public Administration MPA and Educational Psychology MEd [S19]."
+        },
+        {
+         "tag": "Research",
+         "title": "Four PhD areas on one campus",
+         "body": "Clinical, cognitive neuroscience, social and developmental and health, and industrial-organizational psychology [S18]. Labs post undergraduate research assistant openings [S17]."
+        },
+        {
+         "tag": "Money",
+         "title": "Automatic in-state awards",
+         "body": "Charter $2,000, One UGA $3,000, Woodruff $5,000 with Honors admission. No separate application. Awards are finalized by early April [S16]."
+        },
+        {
+         "tag": "Next step",
+         "title": "Decide by your SAT score",
+         "body": "If your score is near 1400, submit by Jan 1 and send official scores [S13] [S14]. If it is well below, put the time into Georgia State and Kennesaw instead."
+        }
+       ],
+       "careers": {
+        "roles": [
+         {
+          "title": "Human Resources Specialists",
+          "soc": "13-1071",
+          "advanced-credential?": false,
+          "median": 70570,
+          "education": "Bachelor's degree",
+          "desc": "Recruit, screen and support employees. Georgia median pay $70,570 a year, May 2025 [S49]. A bachelor's degree is the typical entry point."
+         },
+         {
+          "title": "Social and Community Service Managers",
+          "soc": "11-9151",
+          "advanced-credential?": false,
+          "median": 73290,
+          "education": "Bachelor's degree",
+          "desc": "Run programs at nonprofits and public agencies. Georgia median pay $73,290 a year, May 2025 [S49]. Bachelor's degree plus experience."
+         },
+         {
+          "title": "Child, Family, and School Social Workers",
+          "soc": "21-1021",
+          "advanced-credential?": false,
+          "median": 47510,
+          "education": "Bachelor's degree",
+          "desc": "Protect children and support families, often through schools and state agencies. Georgia median pay $47,510 a year, May 2025 [S49]. Bachelor's-level entry, with licensure for some roles."
+         },
+         {
+          "title": "Social and Human Service Assistants",
+          "soc": "21-1093",
+          "advanced-credential?": false,
+          "median": 39480,
+          "education": "Some college or a bachelor's degree",
+          "desc": "Case support and client services in community agencies. Georgia median pay $39,480 a year, May 2025 [S49]. Often the first job out of a psychology bachelor's."
+         },
+         {
+          "title": "Substance Abuse, Behavioral Disorder, and Mental Health Counselors",
+          "soc": "21-1018",
+          "advanced-credential?": true,
+          "median": 58960,
+          "education": "Master's degree",
+          "desc": "Counsel clients on mental health and addiction. Georgia median pay $58,960 a year, May 2025 [S49]. Requires a master's degree and state licensure."
+         },
+         {
+          "title": "Clinical and Counseling Psychologists",
+          "soc": "19-3033",
+          "advanced-credential?": true,
+          "median": 96060,
+          "education": "Doctoral degree",
+          "desc": "Assess and treat mental and emotional disorders. Georgia median pay $96,060 a year, May 2025 [S49]. Requires a doctorate, PhD or PsyD, and a license."
+         },
+         {
+          "title": "School Psychologists",
+          "soc": "19-3034",
+          "advanced-credential?": true,
+          "median": 99110,
+          "education": "Specialist or doctoral degree",
+          "desc": "Work in schools on learning, behavior and testing. Georgia median pay $99,110 a year, May 2025 [S49]. Requires a specialist or doctoral degree and certification."
+         }
+        ]
+       },
+       "time-to-credential": {
+        "designed": {
+         "length": "4 years"
+        }
+       }
+      }
+     ]
     },
     {
      "institution-name": "Howard University",
@@ -1217,7 +1219,7 @@
   "scheduling-url": null,
   "profile-photo-url": "assets/advisor-tavidee.png"
  },
- "advisor-message": "Zada, you did the hard part. Nineteen applications are in. The job now is picking the school you can finish without debt and that sets you up for the psychology work you want. I built this page the same way I build them for my students: cost first, then how strong the program is, then what it leads to. Georgia will pay almost all of your tuition at any public university in the state as long as you keep HOPE, so the real question is which campus gives you the most. Read the top three closely, send me your SAT score and your HOPE GPA, and let's talk before the January deadlines. Call or text me at (225) 503-0570.",
+ "advisor-message": "Zada I'm so proud of you and all you have accomplished. I can't believe you're already about to go to college. You have a lot of great opportunities in front of you that I can't wait to see you take advantage of. The job now is picking the school you can finish without debt and that sets you up for the psychology work you want. I built this page the same way I build them for my students: cost first, then how strong the program is, then what it leads to. Georgia will pay almost all of your tuition at any public university in the state as long as you keep HOPE, so the real question is which campus gives you the most. Read the top three closely, send me your SAT score and your HOPE GPA, and let's talk when we're all home for Christmas.",
  "text-patches": [
   {
    "match": "BRYC Senior Advisor",
@@ -2045,6 +2047,7 @@
      "opened": "2026-12-16"
     }
    ]
-  }
+  },
+  "tab-label": "Dates & To-Do"
  }
 }
