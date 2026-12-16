@@ -80,6 +80,13 @@
       if(!m) return;
       window.__BRYC_STATIC__=true;
 
+      /* Tile logos: the bundle draws every mark in a 40x40 box, which squashes wordmarks into a
+         thin strip. In data mode let a logo keep its 40px height and take the width it needs. */
+      var logoCss=document.createElement('style');
+      logoCss.textContent='[data-slot="card"] img.w-10.h-10.object-contain{width:auto;height:2.5rem;max-width:7.5rem}'+
+        '@media (max-width:480px){[data-slot="card"] img.w-10.h-10.object-contain{max-width:5.5rem}}';
+      document.head.appendChild(logoCss);
+
       function el(tag,cls,text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!==undefined) e.textContent=text; return e; }
       function link(href,text,cls){ var a=el('a',cls||'text-[#007f81] font-semibold hover:underline underline-offset-2',text); a.href=href; a.target='_blank'; a.rel='noopener noreferrer'; return a; }
       function withTags(target,text){
