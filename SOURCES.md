@@ -303,7 +303,7 @@ Every figure and date in `niece.json` carries a bracketed tag that points to one
 - supports: acceptance rate, ACT 25th and 75th, 6-year graduation rate, retention, undergraduate enrollment, Black share, median debt of completers; extract dated 2026-09-01
 
 ## S51
-- IPEDS HD2024 institutional characteristics
+- IPEDS HD2024 institutional characteristics (NCES Data Center)
 - https://nces.ed.gov/ipeds/datacenter/
 - opened 2026-12-16
 - supports: campus coordinates for straight-line distance from Columbus; net price calculator and aid office URLs
@@ -518,7 +518,212 @@ Every figure and date in `niece.json` carries a bracketed tag that points to one
 - opened 2026-12-16
 - supports: University System of Georgia is a PSEO partner
 
+## S87
+- Savannah State, tuition, fees and cost of attendance per semester, 2026-2027
+- https://savannahstate.edu/bursar/tuition/
+- opened 2026-12-16
+- supports: Tuition $2,640, mandatory fees $787, housing and food $7,504, books $608 per semester, in-state.
+
+## S88
+- Savannah State, Behavior Analysis BS
+- https://savannahstate.edu/programs/behavior-analysis/
+- opened 2026-12-16
+- supports: Program content, BCaBA coursework, field placements.
+
+## S89
+- Savannah State, majors, degrees and programs
+- https://savannahstate.edu/programs/
+- opened 2026-12-16
+- supports: No psychology major listed; Behavior Analysis is the closest program.
+
+## S90
+- Augusta University, cost of attendance 2026-2027
+- https://www.augusta.edu/finaid/costofattendance.php
+- opened 2026-12-16
+- supports: In-state on campus: tuition $7,134, fees $1,350, housing $8,564, food $4,574, books $1,330.
+
+## S91
+- Augusta University, Department of Psychological Sciences
+- https://www.augusta.edu/pamplin/psychology/
+- opened 2026-12-16
+- supports: BS in Psychology, MS concentrations, accelerated BS to MA.
+
+## S92
+- University System of Georgia, FY2027 undergraduate tuition rates (PDF)
+- https://pxl-usgedu.terminalfour.net/prod01/channel_4/media/usg/fiscal-affairs/Appendix-IIA---Undergraduate-Tuition---FY27-Final.pdf
+- opened 2026-12-16
+- supports: Per-semester in-state tuition at 15 hours: North Georgia $2,895, Valdosta $2,835, Savannah State $2,640, Kennesaw $2,880.
+
+## S93
+- University System of Georgia, FY2027 mandatory fees (PDF)
+- https://pxl-usgedu.terminalfour.net/prod01/channel_4/media/usg/fiscal-affairs/Appendix-IIIA-FY-2027-Mandatory-Fees-Final.pdf
+- opened 2026-12-16
+- supports: Per-semester mandatory fee totals: North Georgia Dahlonega $590, Savannah State $787, Augusta $675, Valdosta $818.
+
+## S94
+- University System of Georgia, FY2027 housing rates (PDF)
+- https://pxl-usgedu.terminalfour.net/prod01/channel_4/media/usg/fiscal-affairs/FY-2027-Housing-Rates-7-30-2026-Revised.pdf
+- opened 2026-12-16
+- supports: North Georgia Donovan Hall double $2,381 per semester.
+
+## S95
+- University System of Georgia, FY2027 dining rates (PDF)
+- https://pxl-usgedu.terminalfour.net/prod01/channel_4/media/usg/fiscal-affairs/FY-2027-Dining-Rates--Final-7-24-26.pdf
+- opened 2026-12-16
+- supports: North Georgia All Access plan $2,413 per semester.
+
+## S96
+- University of North Georgia, Psychology BS
+- https://ung.edu/degrees/bachelors/psychology.php
+- opened 2026-12-16
+- supports: Dahlonega campus, required minor, research and internship placements.
+
+## S97
+- Valdosta State, Fall 2026 undergraduate tuition and fee schedule (PDF)
+- https://www.valdosta.edu/administration/finance-admin/financial-services/students/services/fee-schedule-for-undergraduates-effective-fall-2026.pdf
+- opened 2026-12-16
+- supports: 15 hours in-state tuition and fees $3,653; residence hall double $2,671; Blazer All Access $2,260.
+
+## S98
+- Valdosta State, 2026-2027 estimated cost of attendance, in-state dependent students (PDF)
+- https://www.valdosta.edu/admissions/financial-aid/documents/cost-of-attendance-for-dependent-in-state-students-for-2026-27-update.pdf
+- opened 2026-12-16
+- supports: On campus: housing $6,446, meals $4,520, books $1,200.
+
+## S99
+- Valdosta State, Department of Psychological Science
+- https://www.valdosta.edu/psychology/welcome.php
+- opened 2026-12-16
+- supports: BA and BS in Psychology, BS online, I/O psychology area, Psi Chi.
+
+## S100
+- Valdosta State, BS with a major in Psychology
+- https://www.valdosta.edu/programs/b-s-degree-with-a-major-in-psychology/
+- opened 2026-12-16
+- supports: 120 hours, research focus, study abroad.
+
+## S101
+- Mercer, Psychology major (College of Liberal Arts and Sciences)
+- https://liberalarts.mercer.edu/academics/psychology/
+- opened 2026-12-16
+- supports: BA or BS in Macon, classes under 20, animal research facility.
+
+## S102
+- Spelman, 2026-2027 cost of attendance
+- https://www.spelman.edu/financial-aid/cost-of-attendance.html
+- opened 2026-12-16
+- supports: First-year on campus: tuition $30,042, fees $3,566, housing $11,994, food $8,114, books $1,500, total $61,683.
+
+## S103
+- Spelman, Psychology major
+- https://www.spelman.edu/academics/psychology/major.html
+- opened 2026-12-16
+- supports: 44-hour major, labs, capstone, honors option, mental health and neuroscience concentrations.
+
+## S104
+- Clark Atlanta, undergraduate tuition and fees 2026-2027
+- https://www.cau.edu/admissions/tuition-aid-scholarships/tuition-and-fees
+- opened 2026-12-16
+- supports: Tuition $27,962, fees, IncludED book fee, total $31,540 before insurance.
+
+## S105
+- Clark Atlanta, 2026-2027 undergraduate fee sheet with housing and meal plans (PDF)
+- https://www.cau.edu/sites/default/files/2026-07/Undergraduate%20Fee%20Sheet%202026-2027%20Updated%203.26.26%20Final.pdf
+- opened 2026-12-16
+- supports: Double room $8,328, Platinum Unlimited meal plan $5,750 per year.
+
+## S106
+- Clark Atlanta, Psychology BA and BS
+- https://www.cau.edu/academics/undergraduate-programs/psychology
+- opened 2026-12-16
+- supports: Both degrees offered; catalog links.
+
+## S107
+- University of Alabama, Department of Psychology (undergraduate catalog)
+- https://catalog.ua.edu/undergraduate/arts-sciences/psychology/
+- opened 2026-12-16
+- supports: BA and BS in Psychology, BS in Neuroscience, clinics and research centers. The department's own site sits behind a verification page and was not opened.
+
+## S108
+- LSU, cost of attendance 2026-27
+- https://www.lsu.edu/financialaid/cost/index.php
+- opened 2026-12-16
+- supports: Out-of-state on campus: tuition and fees $29,562, housing $10,300, food $5,584, books $1,020, total $56,122.
+
+## S109
+- LSU, Department of Psychology
+- https://www.lsu.edu/hss/psychology/
+- opened 2026-12-16
+- supports: 1,800 majors, five graduate areas, Psychological Services Center.
+
+## S110
+- LSU, Psychology major
+- https://www.lsu.edu/hss/psychology/undergrad/major.php
+- opened 2026-12-16
+- supports: BS, concentrations, capstone honors.
+
+## S111
+- Tuskegee, 2026-2027 tuition, fees and expenses (PDF)
+- https://www.tuskegee.edu/bursar/2026-2027_Tuition_and-_Fees_Sheet_final_04.20.26.pdf
+- opened 2026-12-16
+- supports: Tuition $22,480, fees, room $6,160, board $5,660, undergraduate total $39,160.
+
+## S112
+- Tuskegee, Psychology and Sociology
+- https://www.tuskegee.edu/academics/colleges-schools/cas/psychology-sociology.html
+- opened 2026-12-16
+- supports: BS in Psychology, Senior Seminar capstone, practicum, Psi Chi.
+
+## S113
+- FAMU, fee schedule effective Fall 2026 (PDF)
+- https://www.famu.edu/students/student-financial-services/Fee%20Schedule%20Fall%202026.pdf
+- opened 2026-12-16
+- supports: Non-resident undergraduate $606.66 per credit hour plus $36.38 differential; $65 transportation fee per semester.
+
+## S114
+- FAMU, undergraduate cost of attendance (no year printed)
+- https://www.famu.edu/students/office-of-financial-aid/cost-of-attendance/cost-of-attendance-undergrad.php
+- opened 2026-12-16
+- supports: Out of state on campus: housing $7,212, food $5,116, books $1,138. Tuition line predates the Fall 2026 fee schedule.
+
+## S115
+- FAMU, Department of Psychology
+- https://cssah.famu.edu/departments-and-centers/psychology/index.php
+- opened 2026-12-16
+- supports: BA and BS, ABA certificate, MS in Community Psychology, research center.
+
+## S116
+- NC A&T, 2026-2027 cost of attendance
+- https://www.ncat.edu/admissions/financial-aid/cost-of-attendance.php
+- opened 2026-12-16
+- supports: Out-of-state on campus: tuition $18,128, fees $3,273, housing $9,149, food $4,330, books $1,600, total $43,384.
+
+## S117
+- NC A&T, BA in Psychology
+- https://www.ncat.edu/chhs/departments/psychology/bachelor-of-arts-in-psychology.php
+- opened 2026-12-16
+- supports: Program description, MS and PhD in the college.
+
+## S118
+- U.S. Census Bureau, Post-Secondary Employment Outcomes, Alabama earnings file (latest release)
+- https://lehd.ces.census.gov/data/pseo/latest_release/al/pseoe_al.csv.gz
+- opened 2026-12-16
+- supports: University of Alabama, psychology bachelor's, median earnings 1, 5 and 10 years out.
+
+## S119
+- U.S. Census Bureau, Post-Secondary Employment Outcomes, Louisiana earnings file (latest release)
+- https://lehd.ces.census.gov/data/pseo/latest_release/la/pseoe_la.csv.gz
+- opened 2026-12-16
+- supports: LSU, psychology bachelor's, median earnings 1, 5 and 10 years out.
+
+## S120
+- U.S. Census Bureau, Post-Secondary Employment Outcomes, North Carolina earnings file (latest release)
+- https://lehd.ces.census.gov/data/pseo/latest_release/nc/pseoe_nc.csv.gz
+- opened 2026-12-16
+- supports: NC A&T, psychology bachelor's, median earnings 1, 5 and 10 years out.
+
 ## Not verified or left open
+
 
 - Zada's single-sitting SAT total and calculated HOPE GPA are unknown; every Zell Miller, Alabama State tier and UGA statement is conditional.
 - College Scorecard figures (S50) come from the institution-level file extracted 2026-09-01; the Scorecard site says the file was last updated November 2, 2026 and the live school pages render only with JavaScript, so re-pull if a figure matters to a decision.
@@ -531,3 +736,10 @@ Every figure and date in `niece.json` carries a bracketed tag that points to one
 - Howard's test-optional statement (S43) is for the 2026-27 cycle; the page does not say how it applies to Fall 2027.
 - Georgia State Honors review and the Coca-Cola First Generation 2027 date are not confirmed with a year on the pages opened.
 - Dropped because the page no longer shows it: Spelman 'fewer than 100 awards' and '1 in 8'; GSU 'Honors reviewed automatically'; the Hardaway counseling page (404); the White House HBCU Carnegie page (403, replaced by S52).
+- Savannah State lists no psychology major (S89); its card carries the Behavior Analysis BS (S88) and says so.
+- The University of Alabama psychology department site answers automated visits with a verification page, so the undergraduate catalog entry (S107) is cited for the program instead.
+- FAMU's cost of attendance page (S114) prints no academic year and its tuition line is lower than the Fall 2026 fee schedule (S113); only its housing, food and books lines are used, labeled as undated.
+- North Georgia's cost line omits books because no figure was published on the pages opened; the university's estimated-cost page returned 404 after one load, so tuition, fees, housing and dining come from the USG FY2027 schedules (S92 to S95).
+- Clark Atlanta's sticker price is assembled from its 2026-2027 fee sheet (S104, S105): tuition, fees, the IncludED book fee, a double room and the meal plan required for freshmen. Its cost-of-attendance document is for 2025-26 and was not used.
+- Admission bands for the twelve added schools are set from Scorecard acceptance rates and ACT ranges (S50) against a 3.75 GPA with no SAT on file; Savannah State and Clark Atlanta publish no ACT range, so their bands rest on GPA and acceptance rate alone.
+- PSEO earnings are not available for Mercer, Savannah State, North Georgia, Tuskegee or FAMU (no CIP 42.01 bachelor's rows for them in the state files), so those cards carry none.
