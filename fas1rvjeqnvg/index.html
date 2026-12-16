@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRYC — Personalized Recommendations</title>
+    <link rel="icon" type="image/png" href="assets/bryc-logo-white.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="main.css">
+    <style>
+      :root {
+        --font-body: "Open Sans", system-ui, sans-serif;
+        --font-head: "Proxima Nova", "Montserrat", system-ui, sans-serif;
+      }
+      body { font-family: var(--font-body); }
+      h1, h2, h3, h4, .font-head, .tabular-nums { font-family: var(--font-head); }
+      #boot { min-height: 100vh; display: flex; align-items: center; justify-content: center;
+              background: #f2f3f4; color: #676868; font-size: 15px; }
+    </style>
+</head>
+<body>
+    <div id="root"><div id="boot">Loading your recommendations…</div></div>
+    <script src="js/corrections.js"></script>
+    <script>
+    /* ============ Transit+JSON decoder (rolling-cache; port of bryc-scraper) ============ */
+    (function(){
+      const ESC='~', SUB='^', MAPKEY='^ ';
+      function Cache(){ this.codes={}; this.count=0; }
+      Cache.prototype.codeFor=function(i){const hi=Math.floor(i/44),lo=i%44;
+        return hi===0?SUB+String.fromCharCode(lo+48):SUB+String.fromCharCode(hi+48)+String.fromCharCode(lo+48);};
+      Cache.prototype.read=function(s,asKey){
+        if(s.length>0&&s[0]===SUB&&s!==MAPKEY) return this.codes[s];
+        if(s.length>=4&&(asKey||(s[0]===ESC&&':$#'.includes(s[1])))){
+          if(this.count>=94*94){this.codes={};this.count=0;}
+          this.codes[this.codeFor(this.count)]=s; this.count++;
+        }
+        return s;};
+      function scalar(s){
+        if(!s||s[0]!==ESC) return s;
+        if(s.length===1) return s;
+        const c=s[1], rest=s.slice(2);
+        if(c===ESC||c===SUB||c==='`') return s.slice(1);
+        if(c==='#') return {__tag:rest};
+        if(c===':'||c==='$'||c==='u'||c==='r'||c==='b'||c==='c') return rest;
+        if(c==='m'||c==='i'||c==='n'){const n=parseInt(rest,10);return isNaN(n)?rest:n;}
+        if(c==='d'||c==='f'){const n=parseFloat(rest);return isNaN(n)?rest:n;}
+        if(c==='t') return rest;
+        if(c==='?') return rest==='t';
+        return rest;}
+      function dec(node,cache,asKey){
+        if(Array.isArray(node)){
+          if(!node.length) return [];
+          if(node[0]===MAPKEY){
+            const o={};
+            for(let i=1;i+1<node.length;i+=2){o[dec(node[i],cache,true)]=dec(node[i+1],cache,false);}
+            return o;}
+          const f=dec(node[0],cache,false);
+          if(f&&typeof f==='object'&&!Array.isArray(f)&&f.__tag!==undefined){
+            const inner=node.length>1?dec(node[1],cache,false):null;
+            if(f.__tag==="'"||f.__tag==='set'||f.__tag==='list') return inner;
+            const o={}; o[f.__tag]=inner; return o;}
+          return [f].concat(node.slice(1).map(x=>dec(x,cache,false)));}
+        if(typeof node==='string') return scalar(cache.read(node,asKey));
+        if(node&&typeof node==='object'){
+          const o={}; for(const k in node) o[k]=dec(node[k],cache,false); return o;}
+        return node;}
+      window.__transitDecode=raw=>dec(JSON.parse(raw),new Cache(),false);
+    })();
+
+    /* ============ static-data mode: index.html?data=<file>.json (same folder, no API) ============
+       A bare filename only (^[a-z0-9_-]+\.json$). The file is the decoded payload the app would have
+       returned, plus two optional keys the shim reads: "text-patches" (small wording fixes applied to
+       the rendered DOM, never to the bundle) and "extras" (table / dates / questions / sources blocks
+       rendered after the app's own root). The token path below is untouched. */
+    (function(){
+      var m=/^[a-z0-9_-]+\.json$/.exec(new URLSearchParams(location.search).get('data')||'');
+      if(!m) return;
+      window.__BRYC_STATIC__=true;
+
+      function installTextPatches(patches){
+        if(!patches||!patches.length) return;
+        var root=document.getElementById('root'), busy=false;
+        function schoolOf(node){
+          var el=node.parentElement&&node.parentElement.closest('[data-slot="card"]');
+          if(!el) return null;
+          var h=el.querySelector('h3'); return h?h.textContent.trim():null;
+        }
+        function apply(){
+          if(busy) return; busy=true;
+          try{
+            var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT), n;
+            while((n=w.nextNode())){
+              var v=n.nodeValue, t=v.trim(); if(!t) continue;
+              for(var i=0;i<patches.length;i++){
+                var p=patches[i], hit=false;
+                if(p.match!==undefined) hit=(t===p.match);
+                else if(p.matchPrefix!==undefined) hit=(t.indexOf(p.matchPrefix)===0);
+                if(!hit) continue;
+                if(p.school&&schoolOf(n)!==p.school) continue;
+                if(p.hide){ var el=n.parentElement&&n.parentElement.closest(p.hide); if(el) el.style.display='none'; }
+                else if(typeof p.replace==='string'){
+                  var lead=v.match(/^\s*/)[0], tail=v.match(/\s*$/)[0], nv=lead+p.replace+tail;
+                  if(nv!==v) n.nodeValue=nv;
+                }
+                break;
+              }
+            }
+          } finally { busy=false; }
+        }
+        new MutationObserver(apply).observe(root,{childList:true,subtree:true,characterData:true});
+        apply();
+      }
+
+      function renderExtras(ex){
+        ex=ex||{};
+        if(!(ex['rest-of-list']||ex.dates||ex.questions||ex.sources)) return;
+        var wrap=document.createElement('div'); wrap.id='extras'; wrap.className='bg-[#f2f3f4]';
+        var inner=document.createElement('div'); inner.className='max-w-6xl mx-auto px-4 md:px-8 py-8 space-y-4'; wrap.appendChild(inner);
+        function el(tag,cls,text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!==undefined) e.textContent=text; return e; }
+        function card(title){
+          var c=el('div','bg-white rounded-2xl shadow-sm ring-1 ring-[#d0ecef] p-5');
+          var row=el('div','flex items-center mb-4'); row.appendChild(el('div','w-2 h-2 bg-[#05a09c] rounded-full mr-3'));
+          row.appendChild(el('h3','text-sm font-semibold uppercase tracking-wide text-[#2a6465] font-head',title));
+          c.appendChild(row); inner.appendChild(c); return c;
+        }
+        function withTags(target,text){
+          String(text==null?'':text).split(/(\[S\d+\])/).forEach(function(pt){
+            var mm=/^\[(S\d+)\]$/.exec(pt);
+            if(mm){ var a=el('a','text-[#007f81] font-semibold hover:underline underline-offset-2',pt);
+                    a.href='#src-'+mm[1]; a.style.fontSize='0.72em'; a.style.verticalAlign='super'; a.style.marginLeft='1px'; target.appendChild(a); }
+            else if(pt) target.appendChild(document.createTextNode(pt));
+          });
+        }
+        function link(href,text,cls){ var a=el('a',cls||'text-[#007f81] font-semibold hover:underline underline-offset-2',text); a.href=href; a.target='_blank'; a.rel='noopener noreferrer'; return a; }
+        if(ex['rest-of-list']){
+          var c=card(ex['rest-of-list'].title||'The rest of your list');
+          if(ex['rest-of-list'].intro){ var ip=el('p','text-sm text-[#313335] leading-relaxed mb-4'); withTags(ip,ex['rest-of-list'].intro); c.appendChild(ip); }
+          var list=el('div','divide-y');
+          (ex['rest-of-list'].rows||[]).forEach(function(r){
+            var row=el('div'); row.style.padding='10px 0';
+            var h=el('div','font-semibold text-[#2a6465] font-head text-sm'); h.style.marginBottom='2px';
+            if(r.url) h.appendChild(link(r.url,r.school,'hover:underline')); else h.textContent=r.school;
+            var pline=el('p','text-sm text-[#313335] leading-relaxed'); withTags(pline,r.line);
+            row.appendChild(h); row.appendChild(pline); list.appendChild(row);
+          });
+          c.appendChild(list);
+        }
+        if(ex.dates){
+          var c2=card(ex.dates.title||'Dates'), ul=el('ul','space-y-2');
+          (ex.dates.items||[]).forEach(function(it){
+            var li=el('li','flex text-sm text-[#313335] leading-relaxed'), d=el('span','mr-3 shrink-0 font-semibold text-[#2a6465] font-head',it.date);
+            d.style.minWidth='5.5rem'; var w=el('span'); withTags(w,it.what); li.appendChild(d); li.appendChild(w); ul.appendChild(li);
+          });
+          c2.appendChild(ul);
+        }
+        if(ex.questions){
+          var c3=card(ex.questions.title||'What I need from you'), ol=el('ul','space-y-2');
+          (ex.questions.items||[]).forEach(function(q,i){
+            var li=el('li','flex text-sm md:text-base text-[#313335] leading-relaxed'), num=el('span','mr-3 shrink-0 text-[#05a09c] font-semibold',(i+1)+'.');
+            var w=el('span'); withTags(w,q); li.appendChild(num); li.appendChild(w); ol.appendChild(li);
+          });
+          c3.appendChild(ol);
+        }
+        if(ex.sources){
+          var c4=card(ex.sources.title||'Sources');
+          if(ex.sources.intro){ c4.appendChild(el('p','text-xs text-[#676868] leading-relaxed mb-4',ex.sources.intro)); }
+          var ul2=el('ul','space-y-2');
+          (ex.sources.items||[]).forEach(function(s){
+            var li=el('li','flex text-xs text-[#676868] leading-relaxed'); li.id='src-'+s.tag;
+            var tg=el('span','mr-3 shrink-0 font-semibold text-[#2a6465]',s.tag); tg.style.minWidth='2.6rem';
+            var body=el('span'); body.style.minWidth='0'; body.style.overflowWrap='anywhere';
+            body.appendChild(link(s.url,s.label||s.url,'text-[#007f81] hover:underline underline-offset-2'));
+            if(s.note) body.appendChild(document.createTextNode(' · '+s.note));
+            if(s.opened) body.appendChild(document.createTextNode(' · opened '+s.opened));
+            li.appendChild(tg); li.appendChild(body); ul2.appendChild(li);
+          });
+          c4.appendChild(ul2);
+        }
+        var root=document.getElementById('root'); root.parentNode.insertBefore(wrap,root.nextSibling);
+        document.body.style.background='#f2f3f4';
+      }
+
+      (async function(){
+        try{
+          var r=await fetch(m[0],{cache:'no-store'});
+          if(!r.ok) throw new Error('This page could not load its data file ('+r.status+').');
+          var data=await r.json();
+          if(!data||!data.resolved) throw new Error('This data file is not a recommendation.');
+          if(data['page-title']) document.title=data['page-title'];
+          window.__BRYC_REC_DATA__=data;          /* __BRYC_REC_TOKEN__ stays unset: no roadmap card */
+          installTextPatches(data['text-patches']);
+          renderExtras(data.extras);
+        }catch(e){ window.__BRYC_REC_ERROR__=String(e.message||e); }
+        var s=document.createElement('script'); s.src='js/main.js'; document.body.appendChild(s);
+      })();
+    })();
+
+    /* ============ boot: short-link -> token -> query -> window payload -> app ============ */
+    (async function(){
+      if(window.__BRYC_STATIC__) return;   /* static-data mode (see the block above) already booted */
+      /* Default host for every real student. Unchanged. */
+      const API='https://api.bryc.obney.cloud';
+      /* Demo-only backdoor: two synthetic fixture students whose recommendations live on
+         BRYC's self-hosted instance. Routing is keyed on the student id inside the token,
+         so a real student's id is never in the list and their path is identical to before.
+         Remove DEMO_IDS to retire this with no other edit. */
+      const DEMO_API='https://app.thebryc.org';
+      const DEMO_IDS=['ed568553-05dd-4ce3-8566-a5753205de7d',
+                      '50b71865-8224-444f-a6ef-ea9cee58a7a2'];
+      const apiFor=t=>{
+        try{
+          const b=t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');
+          const p=JSON.parse(atob(b+'==='.slice((b.length+3)%4)));
+          return DEMO_IDS.indexOf(p['student-id'])>=0?DEMO_API:API;
+        }catch(e){ return API; }   /* an unreadable token behaves exactly as before */
+      };
+      const qs=new URLSearchParams(location.search);
+      let token=qs.get('token');
+      try{
+        if(!token){
+          const code=qs.get('s');
+          if(code){
+            const links=await (await fetch('links.json',{cache:'no-store'})).json();
+            token=links[code];
+          }
+        }
+        if(!token) throw new Error('This link is missing its code — ask your advisor to resend it.');
+        const inner=['^ ','~:query/name','~:student/recommendations',
+                     '~:query/timestamp','~m'+Date.now(),
+                     '~:query/id',crypto.randomUUID(),'~:token',token];
+        const r=await fetch(apiFor(token)+'/query',{method:'POST',
+          headers:{'Content-Type':'application/transit+json'},
+          body:JSON.stringify(['^ ','~:query',inner])});
+        if(!r.ok) throw new Error('The recommendation could not be loaded ('+r.status+') — the link may have expired.');
+        const data=window.__transitDecode(await r.text());
+        if(!data||!data.resolved) throw new Error('The recommendation could not be loaded — ask your advisor for a fresh link.');
+        try{
+          const cr=await fetch('corrections.json?v='+Date.now());
+          if(cr.ok && window.__brycApplyCorrections) window.__brycApplyCorrections(data, await cr.json());
+        }catch(e){ /* corrections are best-effort: never block the page on them */ }
+        /* The advisor card's headshot is presigned from the vendor's S3 bucket. A
+           recommendation served by BRYC's own instance has no URL to give, so the card
+           rendered with a blank where the advisor's face belongs. Fall back to the
+           headshot already shipped with this viewer. Only fills a MISSING value, so a
+           real presigned URL always wins. */
+        try{
+          const adv=data&&data['advisor'];
+          if(adv&&!adv['profile-photo-url']) adv['profile-photo-url']='assets/advisor-tavidee.png';
+        }catch(e){ /* cosmetic: never block the page on it */ }
+        window.__BRYC_REC_DATA__=data;
+        window.__BRYC_REC_TOKEN__=token;   /* for the "Open my roadmap" button; never rendered */
+      }catch(e){
+        window.__BRYC_REC_ERROR__=String(e.message||e);
+      }
+      const s=document.createElement('script');
+      s.src='js/main.js';
+      document.body.appendChild(s);
+    })();
+    </script>
+</body>
+</html>
